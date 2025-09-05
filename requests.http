@@ -1,0 +1,39 @@
+### Register user
+POST http://localhost:8080/api/users/register
+Content-Type: application/json
+
+{
+  "name": "Alice",
+  "email": "alice@example.com",
+  "password": "password"
+}
+
+### Create book
+POST http://localhost:8080/api/books
+Content-Type: application/json
+
+{
+  "title": "Clean Code",
+  "author": "Robert C. Martin",
+  "isbn": "9780132350884",
+  "price": 450.00,
+  "stock": 10
+}
+
+### List books (page/sort)
+GET http://localhost:8080/api/books?page=0&size=5&sort=price,asc
+
+### Place order
+POST http://localhost:8080/api/orders
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "items": [
+    {"bookId": 1, "quantity": 2},
+    {"bookId": 2, "quantity": 1}
+  ]
+}
+
+### Get order history
+GET http://localhost:8080/api/orders/user/1
